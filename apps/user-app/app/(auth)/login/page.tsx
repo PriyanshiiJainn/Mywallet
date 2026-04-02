@@ -80,7 +80,7 @@ function LoginForm() {
         return;
       }
       toast.success("Signed in successfully!");
-      router.push(callbackUrl);
+      router.replace(callbackUrl);
       router.refresh();
     } catch {
       const message = "Something went wrong. Please try again.";
@@ -255,7 +255,7 @@ export default function LoginPage() {
     return loadingFallback;
   }
   if (status === "authenticated") {
-    return loadingFallback;
+    return null;
   }
 
   return (

@@ -37,7 +37,7 @@ export default async function UserHome() {
   });
 
   return (
-    <div className="p-6 text-white">
+    <div className="p-6  text-white">
       <div className="max-w-md rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4">
         <h2 className="text-sm font-medium uppercase tracking-wide text-emerald-300">Wallet balance</h2>
         <p className="mt-2 text-3xl font-semibold text-emerald-200">
@@ -51,19 +51,19 @@ export default async function UserHome() {
       <AddMoneyForm />
 
       <div className="mt-10">
-        <h2 className="text-lg font-semibold tracking-tight">Transaction history</h2>
+        <h2 className="text-lg flex flex-col font-semibold tracking-tight">Transaction history</h2>
         <p className="mt-1 text-sm text-zinc-400">On-ramp deposits and their status.</p>
 
         {transactions.length === 0 ? (
-          <p className="mt-4 text-sm text-zinc-500">No transactions yet.</p>
+          <p className="mt-4 text-sm flex flex-col h-[300vh] text-zinc-500">No transactions yet.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-white/10 rounded-lg border border-white/10">
+          <ul className="mt-4 divide-y  divide-white/10 rounded-lg border border-white/10">
             {transactions.map((tx) => (
               <li
                 key={tx.id}
-                className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-sm"
+                className="flex flex-wrap  items-baseline justify-between gap-2 px-4 py-3 text-sm"
               >
-                <div className="flex flex-col gap-0.5">
+                <div className="flex  flex-col gap-0.5">
                   <span className="font-medium text-zinc-100">
                     +₹{tx.amount.toLocaleString()} · {tx.provider}
                   </span>

@@ -32,7 +32,7 @@ export function AuthStatusOverlay() {
             {session ? 'Logged in' : 'Not logged in'}
           </span>
           {session?.user?.email && (
-            <span className="max-w-[180px] truncate text-xs opacity-80">
+            <span className="max-w-45 truncate text-xs opacity-80">
               ({session.user.email})
             </span>
           )}

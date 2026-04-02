@@ -3,8 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 import { IoMdSettings } from "react-icons/io";
 import { FaList } from "react-icons/fa6";
@@ -14,15 +12,6 @@ export default function UserLayout({
   children,
 }: { children: React.ReactNode }) {
   const { data: session, status } = useSession();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (status === "unauthenticated") {
-      router.replace("/login");
-    } else if (status === "authenticated" && session?.user?.role === "merchant") {
-      router.replace("/merchant");
-    }
-  }, [status, session, router]);
 
   if (status === "loading") {
     return (
@@ -36,24 +25,38 @@ export default function UserLayout({
 
   return (
     <div className="flex min-h-screen bg-black text-white">
-      <aside className="w-[5vw] min-w-16 border-r flex flex-col justify-center items-center
-      gap-[2vh] border-white/10 bg-black text-gray-400/60">
-      <GoHomeFill className="w-8 h-8 hover:text-white/80 transition" />
-      <FaList className="w-8 h-8 hover:text-white/80 transition" />
-      <IoMdSettings className="w-8 h-8 hover:text-white/80 transition" />
+      
+      {/* ✅ Sidebar */}
+      <aside className="w-[5vw] min-w-16 border-r flex flex-col justify-center items-center gap-[2vh] border-white/10 bg-black text-gray-400/60">
+
+        <Link href="/user">
+          <GoHomeFill className="w-8 h-8 hover:text-white/80 transition cursor-pointer" />
+        </Link>
+
+        <Link href="/transactions">
+          <FaList className="w-8 h-8 hover:text-white/80 transition cursor-pointer" />
+        </Link>
+
+        <Link href="/settings">
+          <IoMdSettings className="w-8 h-8 hover:text-white/80 transition cursor-pointer" />
+        </Link>
 
       </aside>
 
+      
       <div className="flex flex-1 flex-col">
+        
         <header className="flex items-center justify-between border-b border-white/10 px-4 py-3 md:px-6">
           <Link href="/user" className="flex items-center gap-2">
             <Image src="/wallet-clean.png" alt="Wallet" width={28} height={28} />
             <span className="text-xl font-medium text-white">Wallet</span>
           </Link>
+
           <div className="flex items-center gap-3">
-            <span className="max-w-[180px] truncate text-sm text-zinc-400">
+            <span className="max-w-45 truncate text-sm text-zinc-400">
               {session.user?.email}
             </span>
+
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/login" })}
@@ -63,6 +66,7 @@ export default function UserLayout({
             </button>
           </div>
         </header>
+
         <main className="flex-1">{children}</main>
       </div>
     </div>

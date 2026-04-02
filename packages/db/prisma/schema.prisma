@@ -8,20 +8,20 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(uuid())
-  email        String    @unique
-  password     String?
-  role         String    @default("user")
-  name         String?
-  emailVerified DateTime?
-  image        String?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  accounts     Account[]
-  sessions     Session[]
-  transactions Transaction[]
-  balance      Balance?
+  id                 String              @id @default(uuid())
+  email              String              @unique
+  password           String?
+  name               String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  emailVerified      DateTime?
+  image              String?
+  role               String              @default("user")
+  accounts           Account[]
+  balance            Balance?
   onRampTransactions OnRampTransaction[]
+  sessions           Session[]
+  transactions       Transaction[]
 }
 
 model Account {
@@ -36,7 +36,7 @@ model Account {
   scope             String?
   id_token          String?
   session_state     String?
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([provider, providerAccountId])
 }
@@ -56,17 +56,16 @@ model VerificationToken {
   @@id([identifier, token])
 }
 
-
 model Transaction {
-  id String @id @default(uuid())
-  amount Float
-  status String
+  id        String   @id @default(uuid())
+  amount    Float
+  status    String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  provider String
-  token String
-  userId String
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider  String
+  token     String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Balance {
@@ -74,23 +73,29 @@ model Balance {
   userId String @unique
   amount Int
   locked Int
-  user User @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model OnRampTransaction {
+  id        Int          @id @default(autoincrement())
+  token     String       @unique
+  provider  String
+  amount    Int
+  status    OnRampStatus
+  startTime DateTime
+  userId    String
+  updatedAt DateTime     @updatedAt
+  user      User         @relation(fields: [userId], references: [id])
+}
+
+model playing_with_neon {
+  id    Int    @id @default(autoincrement())
+  name  String
+  value Float? @db.Real
 }
 
 enum OnRampStatus {
   Success
   Failure
   Processing
-}
-
-model OnRampTransaction {
-  id        Int      @id @default(autoincrement())
-  token     String   @unique
-  provider  String
-  amount    Int
-  status    OnRampStatus
-  startTime DateTime
-  updatedAt DateTime @default(now()) @updatedAt
-  userId    String
-  user User @relation(fields: [userId], references: [id])
 }
