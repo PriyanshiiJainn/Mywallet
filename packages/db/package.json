@@ -2,6 +2,10 @@
   "name": "@repo/db",
   "version": "1.0.0",
   "type": "module",
+  "scripts": {
+    "generate": "prisma generate --schema=./prisma/schema.prisma",
+    "build": "npm run generate"
+  },
   "exports": {
     "./client": "./src/index.ts"
   },

@@ -68,6 +68,14 @@ model Transaction {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
+model p2PTransfer {
+  id         Int      @id @default(autoincrement())
+  fromUserId String
+  toUserId   String
+  amount     Float
+  createdAt  DateTime @default(now())
+}
+
 model Balance {
   id     Int    @id @default(autoincrement())
   userId String @unique
